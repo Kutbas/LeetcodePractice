@@ -247,4 +247,25 @@ public:
 
         return dp[n - 1];
     }
+
+    // 9
+    bool canJump(vector<int> &nums)
+    {
+        int n = nums.size(), i = 0, far = 0, cur = 0;
+        if (n == 1)
+            return true;
+
+        for (; i < n; i++)
+        {
+            if (cur >= n - 1)
+                return true;
+
+            far = max(far, i + nums[i]);
+
+            if (i == cur)
+                cur = far;
+        }
+
+        return false;
+    }
 };
